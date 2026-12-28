@@ -50,7 +50,8 @@ def _load_libcrypto():
             if os.path.isfile(p):
                 candidates.append(p)
     candidates.extend([
-        ctypes.util.find_library("crypto"),
+        # macOS aborts the whole process when /usr/lib/libcrypto.dylib is loaded; use the Homebrew paths below
+        None if sys.platform == "darwin" else ctypes.util.find_library("crypto"),
         "libcrypto.so.3",
         "libcrypto.so.1.1",
         "libcrypto-3-x64.dll",
